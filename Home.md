@@ -29,7 +29,7 @@ With the additional `--center-zero` option, the center of the configuration is e
 like in the middle picture.
 In AtomEye program, it is possible to shift the view under PBC, using mouse.
 If your visualization program cannot do this and you want to see the cube in one piece,
-you may use a program from the [debyer](http://code.google.com/p/debyer/) toolset:
+you may use a program from the [debyer](https://github.com/wojdyr/debyer) toolset:
 ```
 # shift the system by half of the PBC in x, y and z directions.
 dbr_extend -r -S0.5,0.5,0.5 -i nacl.cfg
