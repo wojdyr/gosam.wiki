@@ -1,4 +1,63 @@
 
+# monocryst.py #
+
+Generates monocrystal in PBC
+(but the description below is also relevant to generating bicrystals.)
+
+ 
+Out of box supports Fe (bcc), Cu (fcc), NaCl, Si and diamond (both have the diamond structure),
+SiC (zinc blende, wurtzite or any polytype specified by a sequence of letters).
+Other systems can be easily added in the
+[get\_named\_lattice()](https://github.com/wojdyr/gosam/blob/master/monocryst.py#L192) function.
+
+Generate Si crystal with the size equal or larger than 2nm x 2nm x 3nm:
+```
+monocryst.py si 2 2 3 output.cfg
+```
+
+![http://gosam.googlecode.com/svn/wiki/Si-223.png](http://gosam.googlecode.com/svn/wiki/Si-223.png)
+
+Option `--margin` generates a cuboid in PBC, by padding the monocrystal with vacuum (of course it's not a monocrystal anymore):
+```
+monocryst.py --margin=1 NaCl 4 4 4 nacl.cfg
+```
+![http://gosam.googlecode.com/svn/wiki/nacl-cubes.png](http://gosam.googlecode.com/svn/wiki/nacl-cubes.png)
+
+All the three pictures present the same configuration, shifted under PBC.
+The command above generates the system in the left picture.
+With the additional `--center-zero` option, the center of the configuration is exactly at (0,0,0),
+like in the middle picture.
+In AtomEye program, it is possible to shift the view under PBC, using mouse.
+If your visualization program cannot do this and you want to see the cube in one piece,
+you may use a program from the [debyer](http://code.google.com/p/debyer/) toolset:
+```
+# shift the system by half of the PBC in x, y and z directions.
+dbr_extend -r -S0.5,0.5,0.5 -i nacl.cfg
+```
+
+Having a configuration with the center at or near (0,0,0) makes mathematic calculations easier. For example, command
+```
+mdfile.py --prefer-negative --filter='abs(x)+abs(y)+abs(z) < 20' nacl.cfg nacl-oct.cfg
+```
+makes octahedron. The `--prefer-negative` option changes the internal processing of the coordinates:
+they are mapped to the (-H/2, H/2) range, instead of (0, H), where H is the PBC box size.
+
+![http://gosam.googlecode.com/svn/wiki/nacl-oct.png](http://gosam.googlecode.com/svn/wiki/nacl-oct.png)
+
+
+# csl.py #
+Info about coincident site lattice (CSL) grain boundaries in cubic crystals.
+Shows usage instructions when called without arguments.
+
+Example. Print angle of rotation for Σ=5 grain boundary with the [001] axis of rotation:
+```
+$ ./csl.py 001 5
+m= 3  n= 1  36.870
+m= 2  n= 1  53.130
+m= 1  n= 2 126.870
+m= 1  n= 3 143.130
+```
+
 # bicrystal.py #
 Generates bicrystals.
 This script has been used to generate only symmetric tilt and twist GBs in cubic systems.
@@ -55,3 +114,41 @@ As you can see, in this geometrical construction some GB atoms are very close to
 The complete procedure that we used to prepare GBs is described in the paper:<br>
 M. Wojdyr _et al_, Energetics and structure of \<001> tilt grain boundaries in SiC,
 [Modelling Simul. Mater. Sci. Eng. 18 075009 (2010)](http://dx.doi.org/10.1088/0965-0393/18/7/075009)
+
+
+# mdfile.py #
+Manipulates coordinate files and converts between file formats.
+Can handle gzipped (.gz) and bzip2'ed (.bz2) files.
+See the list of supported files [in the source](https://github.com/wojdyr/gosam/blob/master/mdfile.py#L6).
+
+### Examples ###
+
+Convert VASP POSCAR file to LAMMPS input.
+```
+mdfile.py POSCAR foo.lammps./monocryst.py  --margin=1 NaCl 4 4 4 nacl.cfg
+```
+
+Convert all AtomEye cfg files to gzipped input LAMMPS files.
+```
+bash$ for i in *.cfg; do ../../mdfile.py $i `basename $i .cfg`.lammps.gz; done
+```
+
+Change all atoms B to C and Cl to Si.
+```
+mdfile.py --translate 'B->C, Cl->Si' input.cfg output.cfg
+```
+
+Swap Si and C atoms.
+```
+mdfile.py --translate 'Si->C, C->Si' input.cfg output.cfg
+```
+
+Set explicitly PBC box size.
+```
+mdfile.py --pbc '[(60,0,0),(0,60,0),(0,0,60)]' input.xyz output.cfg
+```
+
+Remove atoms that have the z coordinate outside of the (15,30) range.
+```
+mdfile.py --filter '15 < z < 30' input.cfg output.cfg
+```
