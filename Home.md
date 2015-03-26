@@ -15,7 +15,7 @@ Generate Si crystal with the size equal or larger than 2nm x 2nm x 3nm:
 monocryst.py si 2 2 3 output.cfg
 ```
 
-![http://gosam.googlecode.com/svn/wiki/Si-223.png](http://gosam.googlecode.com/svn/wiki/Si-223.png)
+![img/Si-223.png](img/Si-223.png)
 
 Option `--margin` generates a cuboid in PBC, by padding the monocrystal with vacuum (of course it's not a monocrystal anymore):
 ```
