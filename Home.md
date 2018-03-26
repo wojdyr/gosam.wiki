@@ -126,7 +126,7 @@ See the list of the supported files [in the source](https://github.com/wojdyr/go
 
 Convert VASP POSCAR file to LAMMPS input.
 ```
-mdfile.py POSCAR foo.lammps./monocryst.py  --margin=1 NaCl 4 4 4 nacl.cfg
+mdfile.py POSCAR foo.lammps
 ```
 
 Convert all AtomEye cfg files to gzipped input LAMMPS files.
