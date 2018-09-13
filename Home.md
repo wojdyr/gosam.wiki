@@ -10,9 +10,9 @@ SiC (zinc blende, wurtzite or any polytype specified by a sequence of letters).
 Other systems can be easily added in the
 [get\_named\_lattice()](https://github.com/wojdyr/gosam/blob/master/monocryst.py#L192) function.
 
-Update 2018: it is now possible to use cif files (for example, from [COD](http://www.crystallography.net/cod/))
-to describe structure. But for this you need to install [Gemmi](https://project-gemmi.github.io/) for your Python:
-`pip install gemmi`.
+Update 2018: it is now possible to use **cif files** (for example, from [COD](http://www.crystallography.net/cod/))
+to describe structure. For this you need to install [Gemmi](https://project-gemmi.github.io/) for your Python
+(`pip install gemmi`), get a cif file and use its path as the first parameter (`monocryst.py ~/Downloads/1010995.cif 2 2 3 output2.cfg`).
 
 Generate Si crystal with the size equal or larger than 2nm x 2nm x 3nm:
 ```
