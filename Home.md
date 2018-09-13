@@ -10,6 +10,10 @@ SiC (zinc blende, wurtzite or any polytype specified by a sequence of letters).
 Other systems can be easily added in the
 [get\_named\_lattice()](https://github.com/wojdyr/gosam/blob/master/monocryst.py#L192) function.
 
+Update 2018: it is now possible to use cif files (for example, from [COD](http://www.crystallography.net/cod/))
+to describe structure. But for this you need to install [Gemmi](https://project-gemmi.github.io/) for your Python:
+`pip install gemmi`.
+
 Generate Si crystal with the size equal or larger than 2nm x 2nm x 3nm:
 ```
 monocryst.py si 2 2 3 output.cfg
@@ -42,7 +46,6 @@ makes octahedron. The `--prefer-negative` option changes the internal processing
 they are mapped to the (-H/2, H/2) range, instead of (0, H), where H is the PBC box size.
 
 ![](https://raw.githubusercontent.com/wiki/wojdyr/gosam/img/nacl-oct.png)
-
 
 # csl.py #
 Info about coincident site lattice (CSL) grain boundaries in cubic crystals.
@@ -114,7 +117,10 @@ As you can see, in this geometrical construction some GB atoms are very close to
 The complete procedure that we used to prepare GBs is described in the paper:<br>
 M. Wojdyr _et al_, Energetics and structure of \<001> tilt grain boundaries in SiC,
 [Modelling Simul. Mater. Sci. Eng. 18 075009 (2010)](http://dx.doi.org/10.1088/0965-0393/18/7/075009)
-([free preprint](http://wojdyr.github.io/Wojdyr-tilt_GB_in_SiC-MSMSE-2010.pdf))
+([free preprint](http://wojdyr.github.io/Wojdyr-tilt_GB_in_SiC-MSMSE-2010.pdf)).
+
+`bicrystal.py` was written on that occasion, but I've heard from a few other people
+that used or tried to use it in their research.
 
 
 # mdfile.py #
