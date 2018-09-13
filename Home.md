@@ -10,7 +10,7 @@ SiC (zinc blende, wurtzite or any polytype specified by a sequence of letters).
 Other systems can be easily added in the
 [get\_named\_lattice()](https://github.com/wojdyr/gosam/blob/master/monocryst.py#L192) function.
 
-Update 2018: it is now possible to use **cif files** (for example, from [COD](http://www.crystallography.net/cod/))
+**Update 2018**: it is now possible to use cif files (for example, from [COD](http://www.crystallography.net/cod/))
 to describe structure. For this you need to install [Gemmi](https://project-gemmi.github.io/) for your Python
 (`pip install gemmi`), get a cif file and use its path as the first parameter (`monocryst.py ~/Downloads/1010995.cif 2 2 3 output2.cfg`).
 
@@ -113,6 +113,10 @@ And we got GB with the 5 macroscopic degrees of freedom the same as in the Fig. 
 The system is periodic and there are two GBs. To get only one GB use the `vacuum` option, as in the previous example.
 
 As you can see, in this geometrical construction some GB atoms are very close to each other. This system is clearly not a realistic model of the GB. The `remove` option (see the previous example) can remove the atoms that are too close to each other, but this is only the first step (and this step may not be necessary) to create more realistic models.
+
+For crystals defined in monomers.py, such as SiC or NaCl, atoms removal preserves
+stoichiometry -- Na is removed together with Cl. If the crystal description comes
+from a CIF file, each atom is evaluated separately.
 
 The complete procedure that we used to prepare GBs is described in the paper:<br>
 M. Wojdyr _et al_, Energetics and structure of \<001> tilt grain boundaries in SiC,
